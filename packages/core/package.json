@@ -1,6 +1,6 @@
 {
   "name": "@eder3232/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "El núcleo de la marca eder3232: nombre, lema, contactos públicos y redes, con funciones para usarlos (enlaces de WhatsApp y correo, copyright, datos para Google). Solo datos públicos.",
   "license": "MIT",
   "keywords": ["eder3232", "brand", "marca"],
