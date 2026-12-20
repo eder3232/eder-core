@@ -140,38 +140,44 @@ export interface PhotoStripProps {
   labels: { previous: string; next: string }
 }
 
-/** El botón de un llamado: a dónde va y qué dice */
+/** Un enlace del hero: a dónde va y qué dice */
 export interface HeroAction {
   href: string
   label: ReactNode
-  /** Abre en otra pestaña (WhatsApp) */
+  /** Abre en otra pestaña */
   external?: boolean | undefined
 }
 
-/** El hero de la home: el arte del arco, el grito y el único llamado (WhatsApp) */
-/** Lo de la marca madre que va en el hero (src/marca.ts): el arco decide cómo se ve, no qué dice */
+/** Lo de la marca madre que va en el hero (@eder3232/core): el arco decide cómo se ve, no qué dice */
 export interface HeroMarca {
   nombre: string
   lema: string
   frase: string
   /** Idioma de la frase (puede ser distinto del de la página mientras no esté traducida) */
   fraseIdioma: string
-  descriptor: string
 }
 
+/**
+ * El hero de la home: la marca madre (nombre, lema y frase) con el arte del arco, y un solo enlace tranquilo a la
+ * obra (el tono base de la marca: nada de venta en la portada). Desde 0.2.0 (2026-12-20) no recibe la voz del arco
+ * (kicker, line, punch, sub), ni el llamado a WhatsApp, ni la pista del arte: el hero dice lo que dice el núcleo.
+ */
 export interface HeroProps {
-  /** La marca madre: nombre, lema, frase y descriptor (L2 · C, 2026-11-19, en Karen) */
   marca: HeroMarca
-  /** kicker, line y punch son la voz del arco; Karen ya no los usa en el hero (L2), Hitagi todavía sí */
-  kicker: ReactNode
-  /** La línea principal y su remate (texto plano: los arcos los animan letra por letra) */
-  line: string
-  punch: string
-  sub: ReactNode
-  primary: HeroAction
-  secondary: HeroAction
-  /** Una pista para el arte que se toca («Tócala») */
-  hint?: ReactNode | undefined
+  /** El enlace a la obra («Ver la obra») */
+  obra: HeroAction
+}
+
+/**
+ * Una cita: la frase, una palabra o columna en japonés que la acompaña y, si se sabe, quién la dijo. `ja` puede ser la
+ * frase original o una palabra que la resume (nunca una frase inventada atribuida a alguien).
+ */
+export interface CitaProps {
+  ja: ReactNode
+  /** Quién la dijo (y dónde), debajo de la frase */
+  autor?: ReactNode | undefined
+  children: ReactNode
+  className?: string | undefined
 }
 
 export interface ArcUISitio {
@@ -189,4 +195,5 @@ export interface ArcUISitio {
   ListLink: ComponentType<ListLinkProps>
   PhotoStrip: ComponentType<PhotoStripProps>
   Hero: ComponentType<HeroProps>
+  Cita: ComponentType<CitaProps>
 }
