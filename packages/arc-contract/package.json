@@ -1,0 +1,38 @@
+{
+  "name": "@eder3232/arc-contract",
+  "version": "0.1.0",
+  "description": "Contrato de props que cumplen todas las series de componentes de los arcos de eder3232 (Hitagi, Karen...): qué componentes existen y qué reciben.",
+  "license": "MIT",
+  "keywords": ["react", "components", "types", "contract"],
+  "repository": { "type": "git", "url": "git+https://github.com/eder3232/eder-core.git", "directory": "packages/arc-contract" },
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json",
+    "lint": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "peerDependencies": {
+    "@types/react": "^19.0.0",
+    "date-fns": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": { "optional": true },
+    "date-fns": { "optional": true }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@types/react": "^19.3.3",
+    "date-fns": "^4.4.0",
+    "publint": "0.3.25",
+    "tsdown": "0.23.9",
+    "typescript": "6.0.3"
+  }
+}
