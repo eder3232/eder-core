@@ -1,0 +1,46 @@
+# Publicación de @eder3232/core en npm con Changesets (CLAUDE.md).
+# Con changesets pendientes en main: abre o actualiza el PR «chore(release): versionar paquetes».
+# Al fusionar ese PR (ya sin changesets): compila, valida y publica la versión nueva en npm, con su etiqueta y release.
+#
+# Sin token de npm: publicación de confianza (trusted publishing, OIDC). En npmjs.com el paquete confía en este
+# repositorio y en este archivo (release.yml); si se renombra el archivo hay que actualizarlo allá.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  # el token OIDC con el que npm reconoce a este workflow (trusted publishing)
+  id-token: write
+
+jobs:
+  release:
+    name: Versionar o publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - uses: changesets/action@v2
+        with:
+          publish-script: pnpm release
+          commit-message: 'chore(release): versionar paquetes'
+          pr-title: 'chore(release): versionar paquetes'

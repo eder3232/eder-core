@@ -1,0 +1,43 @@
+# main siempre funciona; las pruebas de conformidad impiden publicar datos privados.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Typecheck, pruebas y paquete
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm turbo run typecheck --filter=./packages/*
+
+      - name: Pruebas (incluidas las de privacidad)
+        run: pnpm turbo run test --filter=./packages/*
+
+      - name: Paquetes publicables (build + publint + attw)
+        run: pnpm turbo run lint --filter=./packages/*
