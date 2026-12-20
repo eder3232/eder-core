@@ -1,6 +1,6 @@
 {
   "name": "@eder3232/arc-contract",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Contrato de props que cumplen todas las series de componentes de los arcos de eder3232 (Hitagi, Karen...): qué componentes existen y qué reciben.",
   "license": "MIT",
   "keywords": ["react", "components", "types", "contract"],
