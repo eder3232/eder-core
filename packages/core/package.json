@@ -1,0 +1,30 @@
+{
+  "name": "@eder3232/core",
+  "version": "0.0.0",
+  "description": "El núcleo de la marca eder3232: nombre, lema, contactos públicos y redes, con funciones para usarlos (enlaces de WhatsApp y correo, copyright, datos para Google). Solo datos públicos.",
+  "license": "MIT",
+  "keywords": ["eder3232", "brand", "marca"],
+  "repository": { "type": "git", "url": "git+https://github.com/eder3232/eder-core.git", "directory": "packages/core" },
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./marca.json": "./dist/marca.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsdown && node -e \"require('fs').copyFileSync('src/marca.json','dist/marca.json')\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "publint": "0.3.25",
+    "tsdown": "0.23.9",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

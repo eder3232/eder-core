@@ -1,0 +1,42 @@
+{
+  "$comentario": "La fuente única de la marca eder3232: solo lo que ya es público. Lo privado (nombre legal, RUC, cuentas, Gmail) vive en cada proyecto, nunca aquí: npm no borra lo publicado. El tono no va: es de cada sistema (Forge, Hitagi, Karen).",
+  "nombre": "eder3232",
+  "lema": {
+    "es": "Tecnología para un mundo mejor",
+    "en": "Technology for a better world"
+  },
+  "frase": {
+    "es": "Mi don. Mi maldición. La programación."
+  },
+  "persona": {
+    "$comentario": "Dato de trabajo (documentos, metadatos de autor). No se muestra por defecto: en público va eder3232.",
+    "nombre": "Eder",
+    "nombreCompleto": "Eddy Eder Sucapuca Cruz"
+  },
+  "web": "https://eder3232.com",
+  "correo": "contacto@eder3232.com",
+  "whatsapp": "+51973617833",
+  "ubicacion": {
+    "ciudad": "Arequipa",
+    "pais": "Perú",
+    "codigoPais": "PE"
+  },
+  "formato": {
+    "idiomas": ["es", "en"],
+    "idiomaPrincipal": "es",
+    "zonaHoraria": "America/Lima",
+    "monedas": ["PEN", "USD"],
+    "monedaPrincipal": "PEN"
+  },
+  "$licencia": "La licencia se decide en cada proyecto; el núcleo solo dice quién firma el copyright.",
+  "titular": "eder3232",
+  "redes": [
+    { "red": "youtube", "etiqueta": "YouTube", "usuario": "@eder3232", "url": "https://www.youtube.com/@eder3232", "estado": "activa", "principal": true },
+    { "red": "tiktok", "etiqueta": "TikTok", "usuario": "@eder_vlog", "url": "https://www.tiktok.com/@eder_vlog", "estado": "activa", "principal": true },
+    { "red": "github", "etiqueta": "GitHub", "usuario": "eder3232", "url": "https://github.com/eder3232", "estado": "activa", "principal": true },
+    { "red": "linkedin", "etiqueta": "LinkedIn", "usuario": "eder3232", "url": "https://www.linkedin.com/in/eder3232", "estado": "activa", "principal": true },
+    { "red": "facebook", "etiqueta": "Facebook", "usuario": "eder3232", "url": "https://www.facebook.com/eder3232", "estado": "activa", "principal": true },
+    { "red": "instagram", "etiqueta": "Instagram", "usuario": "@eder_3232", "url": "https://www.instagram.com/eder_3232", "estado": "activa", "principal": true },
+    { "red": "x", "etiqueta": "X", "usuario": "@eder_3232", "url": "https://x.com/eder_3232", "estado": "activa", "principal": false }
+  ]
+}

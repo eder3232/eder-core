@@ -1,0 +1,13 @@
+node_modules
+dist
+.next
+.turbo
+storybook-static
+coverage
+*.log
+.env*
+.playwright-mcp
+next-env.d.ts
+*.tsbuildinfo
+.claude/worktrees/
+.paquetes
